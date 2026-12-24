@@ -220,6 +220,42 @@ body#top header>span{color:#e8e6df}
  .campus .medal{width:min(110%,17svh);justify-self:center}
 }
 
+/* Graduation work leads the spread. Keep both school buttons available. */
+@media screen{
+ .campus .edu-title{align-items:center;gap:clamp(14px,1.9vw,42px);flex-wrap:wrap}
+ .campus .edu-title .highest{display:grid;gap:.4em;letter-spacing:0;margin:0;line-height:1.15;font-size:clamp(14px,1.14vw,22px);font-weight:400;color:var(--active)}
+ .campus .highest [lang=zh-CN]{font-size:clamp(11px,.86vw,17px);color:var(--ink);letter-spacing:.045em;line-height:1.45}
+ .campus .study-work i{display:block;font-style:normal;text-transform:uppercase;letter-spacing:.088em;font-size:clamp(10px,.81vw,16px);color:var(--active);margin-bottom:1em;line-height:1.36}
+ .campus .study-work span{margin-top:.58em}
+ .campus .enter-model{white-space:nowrap;flex:none}
+ .campus .plate-label{gap:14px}
+}
+@media screen and (min-width:821px){
+ .campus{grid-template-columns:minmax(0,53fr) minmax(0,41fr)}
+ .campus .show-seals,.campus .result{grid-column:2}
+ .campus .study-photo{grid-column:1}
+}
+@media screen and (min-width:821px) and (max-width:1120px){
+ .campus{grid-template-columns:minmax(0,51fr) minmax(0,45fr)}
+ .campus .edu-title{font-size:5.45vw;gap:1.5vw}
+ .campus .edu-title .highest{font-size:14px}
+}
+@media screen and (max-width:610px){
+ .campus .edu-title{font-size:clamp(34px,10.6vw,54px);gap:4vw;justify-content:space-between}
+ .campus .edu-title .highest{font-size:14px;gap:.25em}
+ .campus .highest [lang=zh-CN]{letter-spacing:0}
+ .campus .study-work i{font-size:9px;letter-spacing:.035em}
+ .campus .plate-label{gap:6px;align-items:center}
+ .campus .study-work span{font-size:11px;letter-spacing:.01em}
+ .campus .enter-model svg{width:1.25em}
+}
+@media screen and (max-width:359px){
+ .campus .edu-title{font-size:9.7vw}
+ .campus .edu-title .highest{font-size:12px}
+ .campus .highest [lang=zh-CN]{font-size:10px}
+ .campus .plate-label{align-items:flex-start;flex-direction:column}
+}
+
 /* Direct contacts in the résumé, colophon and contact sheet. */
 .si-contact{display:grid;grid-template-columns:1.24fr 1.12fr 1fr .85fr;align-items:center;gap:2vw;color:#e5ebf2;line-height:1.3;letter-spacing:0;text-align:left;border-block:1px solid #393c41;padding:clamp(22px,1.95vw,39px) 0}
 .si-contact>a,.si-contact>button[data-wechat]{position:static;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(10px,.78vw,17px);text-align:left;font:inherit;line-height:1.34;border:0;background:none;margin:0;padding:0;text-decoration:none;text-transform:none;color:inherit;opacity:1!important;cursor:pointer;width:max-content;max-width:100%}
@@ -284,7 +320,7 @@ dialog .connect .copy{position:static;font-size:13px;font-weight:400;letter-spac
  <h2>Education <small lang="zh-CN">教育经历</small></h2>
  <div class="campus" id="academic" data-selected="must" role="region" aria-label="Education · 教育经历">
  <div class="show-seals">
-  <div class="edu-title" role="heading" aria-level="2">Education <small lang="zh-CN">教育经历</small></div>
+  <div class="edu-title" role="heading" aria-level="2">Education <small class="highest"><span>Highest degree</span><span lang="zh-CN">最高学历 · 硕士研究生</span></small></div>
   <div class="seals" role="group" aria-label="选择学校，拖动校徽旋转">
   <button type="button" class="seal" data-school="must" aria-label="澳门科技大学 · 设计学硕士 · 文化遗产保护 · 2024 — 2026，查看专业与排名" aria-controls="must-study" aria-pressed="true">
     <span class="record">
@@ -318,11 +354,11 @@ dialog .connect .copy{position:static;font-size:13px;font-weight:400;letter-spac
    </div>
     </div>
     <div class="study-photo">
-     <a class="thesis-art" href="index.html#house-of-light" aria-label="大万世居 · 光之书屋 · 打开交互模型">
+     <a class="thesis-art" href="index.html#house-of-light" aria-label="大万世居 · 光之书屋 · 研究生毕业设计 · 叙事策划 · 打开交互模型">
       <img loading="lazy" decoding="async" src="Siyu-Media/m54_776.jpg" alt="大万世居 · 光之书屋 · Dawan Shiju" draggable="false">
      </a>
      <div class="plate-label">
-      <a class="study-work" href="index.html#masters">Dawan Shiju<span lang="zh-CN">大万世居 · 光之书屋</span></a>
+      <a class="study-work" href="index.html#masters"><i>Master’s thesis &nbsp; / &nbsp; Narrative planning</i>Dawan Shiju<span lang="zh-CN">研究生毕业设计 · 大万世居 · 空间叙事策划</span></a>
       <a class="enter-model" href="index.html#dawan-walk" aria-label="Walk inside · 第一人称漫游大万世居">Walk inside <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4m-13 0h13v13"/></svg></a>
      </div>
     </div>
@@ -344,7 +380,7 @@ dialog .connect .copy{position:static;font-size:13px;font-weight:400;letter-spac
       <img loading="lazy" decoding="async" src="Siyu-Media/spring-screen.jpg" alt="春回计划 · 万象创客园 · Spring Return" draggable="false">
      </a>
      <div class="plate-label">
-      <a class="study-work" href="index.html#bachelors">Spring Return<span lang="zh-CN">春回计划 · 万象创客园</span></a>
+      <a class="study-work" href="index.html#bachelors"><i>Bachelor’s project &nbsp; / &nbsp; Spatial design</i>Spring Return<span lang="zh-CN">本科毕业设计 · 春回计划 · 万象创客园</span></a>
       <a class="enter-model" href="index.html#spring-3d">Explore in 3D <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4m-13 0h13v13"/></svg></a>
      </div>
     </div>
